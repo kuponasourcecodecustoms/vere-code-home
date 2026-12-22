@@ -1,0 +1,40 @@
+.landing {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 30rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Title and links sit at the top; the image fills the rest of the screen. */
+.landing__content {
+  position: relative;
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding: var(--page-gutter);
+  padding-block-start: max(var(--page-gutter), env(safe-area-inset-top));
+}
+
+.landing__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* Soft backdrop behind the title and links so they stay readable over any image, in either theme. */
+.landing__content::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vw -4rem;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--board) 94%, transparent) calc(100% - 4rem),
+    color-mix(in srgb, var(--board) 0%, transparent)
+  );
+}

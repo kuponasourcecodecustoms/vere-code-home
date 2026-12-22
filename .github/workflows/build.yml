@@ -1,0 +1,35 @@
+name: Build Verecode homepage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      # Self-contained bundle: unzip, `npm ci --omit=dev`, `npm start`.
+      - name: Assemble release bundle
+        run: |
+          mkdir -p release/server
+          cp -r dist dist-server release/
+          cp -r server/assets release/server/assets
+          cp package.json package-lock.json release/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verecode-homepage
+          path: release

@@ -1,0 +1,75 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--board);
+  transition: opacity 0.7s ease;
+}
+
+.intro--fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro__svg {
+  width: min(92vw, 58rem);
+  height: auto;
+  overflow: visible;
+}
+
+.intro__base,
+.intro__trail {
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intro__base {
+  stroke: var(--trace);
+  opacity: 0.55;
+}
+
+.intro__trail {
+  stroke: var(--gold);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gold) 70%, transparent));
+}
+
+.intro__pad {
+  stroke: var(--gold);
+  stroke-width: 3;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.intro__pad--lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 80%, transparent));
+}
+
+.intro__head {
+  fill: var(--silk);
+  filter: drop-shadow(0 0 6px var(--gold)) drop-shadow(0 0 12px var(--gold));
+  transition: opacity 0.2s ease;
+}
+
+.intro__skip {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 1.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--trace);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silk-dim);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.intro__skip:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}

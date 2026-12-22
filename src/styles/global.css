@@ -1,0 +1,49 @@
+:root {
+  /* Light theme (default) */
+  --board: #eef3ec;
+  --board-raised: #e2ebe1;
+  --trace: #5f8f80;
+  --silk: #0c2a25;
+  --silk-dim: #3f5a52;
+  --gold: #7a5c0a;
+  --gold-hover: #5f470a;
+  color-scheme: light;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --page-width: 66rem;
+  --page-gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Dark theme: the light palette inverted. Applied by ThemeProvider via data-theme. */
+:root[data-theme='dark'] {
+  --board: #0c2a25;
+  --board-raised: #12362f;
+  --trace: #2f6b5c;
+  --silk: #e9efe8;
+  --silk-dim: #a9bdb3;
+  --gold: #d9b65b;
+  --gold-hover: #e8c86f;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--silk);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

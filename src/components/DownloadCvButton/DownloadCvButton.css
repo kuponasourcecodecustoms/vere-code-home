@@ -1,0 +1,22 @@
+.cv-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.375rem;
+  background: var(--gold);
+  color: var(--board);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cv-button:hover {
+  background: var(--gold-hover);
+}
+
+.cv-button__meta {
+  padding-left: 0.75rem;
+  border-left: 1px solid color-mix(in srgb, var(--board) 35%, transparent);
+  font-size: 0.875rem;
+}

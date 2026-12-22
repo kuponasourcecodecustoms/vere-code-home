@@ -1,0 +1,5 @@
+.portfolio {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}

@@ -1,0 +1,58 @@
+.carousel__track {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem;
+  margin-inline: -0.25rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__slide {
+  flex: 0 0 82%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 48rem) {
+  .carousel__slide {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+.carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.carousel__button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--trace);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silk);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.carousel__button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.carousel__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

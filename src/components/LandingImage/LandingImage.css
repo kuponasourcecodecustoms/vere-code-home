@@ -1,0 +1,27 @@
+.landing-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--board);
+}
+
+.landing-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkens the top so the title and links stay readable, and the bottom so the image meets the footer. */
+.landing-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--board) 90%, transparent) 0%,
+    color-mix(in srgb, var(--board) 0%, transparent) 60%,
+    color-mix(in srgb, var(--board) 0%, transparent) 80%,
+    color-mix(in srgb, var(--board) 90%, transparent) 100%
+  );
+}

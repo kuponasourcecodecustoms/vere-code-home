@@ -1,0 +1,13 @@
+.back-link {
+  padding-top: 1.5rem;
+}
+
+.back-link__anchor {
+  color: var(--silk-dim);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.back-link__anchor:hover {
+  color: var(--gold);
+}
