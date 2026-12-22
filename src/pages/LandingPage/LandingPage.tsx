@@ -1,7 +1,6 @@
 import LandingImage from '../../components/LandingImage/LandingImage';
 import SiteLinks from '../../components/SiteLinks/SiteLinks';
 import { landing } from '../../data/sites';
-// @ts-expect-error CSS imports are handled by the bundler.
 import './LandingPage.css';
 
 export default function LandingPage() {
